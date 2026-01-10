@@ -2,57 +2,76 @@ package Day22;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.util.List;
 
 public class Locators {
 
-   public static void main(String[] args) {
+    public static void main(String[] args) {
+
+        // Step 1: Launch Chrome browser
         WebDriver driver = new ChromeDriver();
 
+        // Step 2: Open Amazon website
         driver.get("https://www.amazon.in/");
 
+        // Step 3: Maximize browser window
+        driver.manage().window().maximize();
 
+        // ------------------ ID Locator Example ------------------
+        // Locate search box using ID and type value
+        // driver.findElement(By.id("twotabsearchtextbox"))
+        //       .sendKeys("Iphone 16");
 
-        driver.manage().window().maximize();   // maximize the window
+        // ------------------ isDisplayed() Example ------------------
+        // Check whether Amazon logo is visible
+        /*
+        boolean isLogoVisible =
+                driver.findElement(By.id("nav-logo-sprites")).isDisplayed();
 
-        // locate search bar
-
-        //driver.findElement(By.id("twotabsearchtextbox")).sendKeys("Iphone 16");
-
-
-        Boolean temp =  driver.findElement(By.id("nav-logo-sprites")).isDisplayed();
-
-        if(temp){
-            System.out.println("Visible");
+        if (isLogoVisible) {
+            System.out.println("Logo is Visible");
+        } else {
+            System.out.println("Logo is not Visible");
         }
-        else {
-            System.out.println("not visible");
-        }
+        */
 
+        // ------------------ Link Text Locator ------------------
+        // LinkText is NOT an attribute, it uses visible text
+        // Must pass exact text
+        // driver.findElement(By.linkText("MX Player")).click();
 
-        // link-text is not attribute of  an element
+        // ------------------ Partial Link Text Locator ------------------
+        // Partial link text matches partial visible text
+        // Risky if multiple matches exist
+        // Use only when link text is unique
+        // driver.findElement(By.partialLinkText("M Player")).click();
 
-        driver.findElement(By.linkText("MX Player")).click();
+        // ------------------ ClassName Locator ------------------
+        // Used for group of elements (multiple elements)
+        // Example: Fetch all header links
+        List<WebElement> headerLinks =
+                driver.findElements(By.className("nav-li"));
 
+        System.out.println("Total number of header links: "
+                + headerLinks.size());
 
-        // which we should use linked text or partial linked text
+        // ------------------ TagName Locator ------------------
+        // Fetch all anchor (<a>) tags on the page
+        List<WebElement> allLinks =
+                driver.findElements(By.tagName("a"));
 
-       // link text -> have to pass full value
-       // partial link text -> we can pass partial text like :- Playe // it can match with multiple link so not preferable
-       // partial link text :- used for uniques
+        System.out.println("Total number of <a> links: "
+                + allLinks.size());
 
-      // driver.findElement(By.partialLinkText("M Player")).click();
+        // ------------------ Image Count Example ------------------
+        // To count images, use tagName "img"
+        // List<WebElement> images = driver.findElements(By.tagName("img"));
+        // System.out.println("Total images: " + images.size());
 
-
-
-       // Tagname and class name :- Group of elements
-
-       // ex :- want to calculated all link of a page
-
+        // Step 4: Close browser
         driver.quit();
-
-
-
-
     }
 }
