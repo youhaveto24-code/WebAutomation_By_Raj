@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+
+<suite name="SingleClassSuite">
+
+    <test name="LoginTestExecution">
+
+        <classes>
+            <class name="DAY42.FirstTestCase"/>
+            <!--             package name + class name -->
+        </classes>
+
+    </test>
+
+</suite>
